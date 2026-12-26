@@ -1,0 +1,19 @@
+{
+  "name": "afrodite-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter afrodite build && pnpm --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "check-types": "pnpm -r check-types",
+    "lint": "biome check",
+    "format": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

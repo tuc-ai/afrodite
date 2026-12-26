@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Dependency lifecycle scripts are blocked unless listed here.
+allowBuilds:
+  sharp: true

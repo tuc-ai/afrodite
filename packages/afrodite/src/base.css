@@ -1,0 +1,350 @@
+/* ── Elevation ─────────────────────────────────────────────────────────────────
+   card (rests) < card-floating (stands out) < overlay (covers) < card-modal (takes over). */
+
+@utility card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+@utility card-floating {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-floating);
+}
+
+@utility overlay {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-overlay);
+  box-shadow: var(--shadow-overlay);
+}
+
+@utility card-modal {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-modal);
+}
+
+/* Bands of the surface over the tone of a status chip: the state reads without depending on the color alone. */
+
+@utility stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--surface) 60%, transparent) 0 var(--spacing),
+    transparent var(--spacing) calc(var(--spacing) * 2.5)
+  );
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────────── */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@utility animate-rise {
+  animation: rise var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-4deg);
+  }
+  40% {
+    transform: rotate(3deg);
+  }
+  60% {
+    transform: rotate(-1.5deg);
+  }
+  80% {
+    transform: rotate(0.75deg);
+  }
+}
+
+@utility animate-wiggle {
+  animation: wiggle calc(var(--duration-slow) * 2) ease-in-out both;
+}
+
+@keyframes layer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-layer-in {
+  animation: layer-in var(--duration-fast) var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(0.75rem, 0.25rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@utility animate-toast-in {
+  animation: toast-in var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translate(0.75rem, 0) scale(0.97);
+  }
+}
+
+@utility animate-toast-out {
+  animation: toast-out var(--duration-fast) var(--ease-out) both;
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-toast-pop {
+  animation: toast-pop var(--duration-slow) var(--ease-out) var(--duration-fast) backwards;
+}
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@utility animate-toast-countdown {
+  animation: toast-countdown var(--toast-duration, 8s) linear forwards;
+}
+
+@keyframes toast-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  20% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@utility animate-toast-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: toast-pulse calc(var(--duration-slow) * 4) var(--ease-out) var(--duration-slow) backwards;
+}
+
+@keyframes feedback-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@utility animate-feedback-float {
+  animation: feedback-float 5s ease-in-out infinite;
+}
+
+@keyframes feedback-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@utility animate-feedback-pulse {
+  animation: feedback-pulse 4s ease-in-out infinite;
+}
+
+@keyframes feedback-drift {
+  0%,
+  100% {
+    transform: translate3d(-2px, 1px, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(4px, -3px, 0) rotate(0.5deg);
+  }
+}
+
+@utility animate-feedback-drift {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: feedback-drift 10s ease-in-out infinite;
+}
+
+@keyframes feedback-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-2px) scaleX(0.98);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(2px) scaleX(1.01);
+  }
+}
+
+@utility animate-feedback-shimmer {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: feedback-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes feedback-dot {
+  0%,
+  65%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  32% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@utility animate-feedback-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: feedback-dot 4s ease-in-out infinite;
+}
+
+@keyframes feedback-ring {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@utility animate-feedback-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: feedback-ring 4s var(--ease-out) infinite;
+}
+
+@keyframes spinner-rib {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@utility animate-spinner-rib {
+  animation: spinner-rib 1.1s var(--ease-in-out) infinite both;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: color-mix(in oklch, var(--content-subtle) 60%, transparent) transparent;
+  }
+
+  /* An open modal holds the page still. */
+  html:has(dialog[data-afrodite-modal][open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--content);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  /* A preset inside the page brings its own ink. */
+  [data-preset]:not(html, body) {
+    color: var(--content);
+    font-family: var(--font-sans);
+  }
+
+  /* Whoever navigates by keyboard always sees where they are. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* The real control is hidden: the ring goes on the box drawn beside it. */
+  .peer.sr-only:focus-visible + * {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--content-onaccent);
+  }
+
+  /* A column of numbers does not dance when it updates. */
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Motion is off for whoever asked for it, in every component and in the app around them. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
