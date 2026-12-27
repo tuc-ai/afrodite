@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "afrodite/css";
-@import "afrodite/presets/social-app";
-@import "afrodite/presets/trashout";
+@import "afrodite/presets/ceu";
+@import "afrodite/presets/mar";
+@import "afrodite/presets/hera";
 
 /* The names the app gives to each weight of Inter: they load only when the phone of the home page is drawn. */
 @font-face {
@@ -34,6 +35,7 @@
   --nacre: #fff3ec;
   --coral: #ff938c;
   --font-inter: var(--next-inter);
+  --font-figtree: var(--next-figtree);
   --font-archivo: var(--next-archivo);
   --font-gabarito: var(--next-gabarito);
   --font-jetbrains-mono: var(--next-mono);

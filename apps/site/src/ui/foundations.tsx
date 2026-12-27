@@ -1,23 +1,9 @@
 'use client'
 
 import { Chip, toast } from 'afrodite'
-import {
-  auditPreset,
-  type ColorToken,
-  contrast,
-  motion,
-  presets,
-  semantic,
-  steps,
-  toHex,
-} from 'afrodite/tokens'
+import { auditPreset, type ColorToken, contrast, motion, semantic, steps, toHex } from 'afrodite/tokens'
 import { type CSSProperties, useState } from 'react'
 import { useDark, usePreset } from '@/theme'
-
-const useCurrent = () => {
-  const name = usePreset()
-  return presets.find((preset) => preset.name === name) ?? presets[0]
-}
 
 const copy = async (value: string) => {
   try {
@@ -29,7 +15,7 @@ const copy = async (value: string) => {
 }
 
 export const BrandRamp = () => {
-  const preset = useCurrent()
+  const preset = usePreset()
   return (
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl sm:grid-cols-4 lg:grid-cols-11">
       {steps.map((step) => {
@@ -94,7 +80,7 @@ const roles: readonly { title: string; tokens: readonly (readonly [ColorToken, s
 ]
 
 export const SemanticColors = () => {
-  const colors = semantic(useCurrent(), useDark() ? 'dark' : 'light')
+  const colors = semantic(usePreset(), useDark() ? 'dark' : 'light')
   return (
     <div className="grid gap-x-12 gap-y-12 lg:grid-cols-3">
       {roles.map(({ title, tokens }) => (
@@ -123,7 +109,7 @@ export const SemanticColors = () => {
 }
 
 export const ContrastReport = () => {
-  const preset = useCurrent()
+  const preset = usePreset()
   const results = auditPreset(preset)
   const failed = results.filter(({ ok }) => !ok).length
   const lowest = results.filter(({ minimum }) => minimum === 4.5).toSorted((a, b) => a.ratio - b.ratio)

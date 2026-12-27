@@ -45,13 +45,13 @@ export default function StartPage() {
             <Code lang="bash">{INSTALL}</Code>
           </Step>
           <Step
-            title="Importe o CSS e o seu preset"
+            title="Importe o CSS e o preset que escolheu"
             text="A ordem é esta: Tailwind, base e preset. As classes de cor, como bg-surface e text-accent, passam a existir."
           >
             <Code lang="css" title="globals.css">{`
 @import "tailwindcss";
 @import "afrodite/css";
-@import "afrodite/presets/social-app";`}</Code>
+@import "afrodite/presets/ceu"; /* ou mar, ou hera */`}</Code>
           </Step>
           <Step
             title="Use"
@@ -102,13 +102,13 @@ import {
   Inter_700Bold,
   useFonts,
 } from '@expo-google-fonts/inter'
-import { AfroditeProvider, trashout } from 'afrodite/native'
+import { AfroditeProvider, ceu } from 'afrodite/native'
 
 export default function App() {
   const [ready] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold })
   if (!ready) return null
   return (
-    <AfroditeProvider preset={trashout}>
+    <AfroditeProvider preset={ceu}>
       <Home />
     </AfroditeProvider>
   )

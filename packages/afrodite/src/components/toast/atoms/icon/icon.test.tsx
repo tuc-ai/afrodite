@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { semantic, socialApp } from '../../../../tokens/index.ts'
+import { mar, semantic } from '../../../../tokens/index.ts'
 import { tags } from '../../props.ts'
 import type { ToastTone } from '../root/root.tsx'
 import { ToastIcon } from './icon.tsx'
@@ -93,8 +93,8 @@ describe('Toast.Icon', () => {
 
   it('keeps the light sheet on paper and sinks the dark sheet below every dark tone tile', () => {
     const lightness = (color: string) => Number(/^oklch\(([\d.]+)/.exec(color)?.[1])
-    const light = semantic(socialApp, 'light')
-    const dark = semantic(socialApp, 'dark')
+    const light = semantic(mar, 'light')
+    const dark = semantic(mar, 'dark')
 
     expect(light['illustration-sheet']).toBe(light['illustration-paper'])
     for (const tone of TONES) {

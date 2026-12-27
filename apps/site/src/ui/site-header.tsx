@@ -1,31 +1,27 @@
 'use client'
 
 import { Menu, Moon, Sun } from 'afrodite/icons'
+import { presets } from 'afrodite/tokens'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AfroditeSymbol } from '@/brand/symbol'
 import { pages } from '@/site'
-import { type PresetName, setPreset, toggleDark, useDark, usePreset } from '@/theme'
-
-const products: readonly (readonly [PresetName, string, string])[] = [
-  ['social-app', 'Social App', 'oklch(0.785 0.133 181.91)'],
-  ['trashout', 'Trashout', 'oklch(0.732 0.186 146.07)'],
-]
+import { setPreset, toggleDark, useDark, usePreset } from '@/theme'
 
 export const PresetSwitch = ({ className = '' }: { className?: string }) => {
-  const preset = usePreset()
+  const current = usePreset()
   return (
     <fieldset className={`flex rounded-full border border-border-oncanvas p-1 ${className}`}>
       <legend className="sr-only">Preset do site</legend>
-      {products.map(([name, label, color]) => (
+      {presets.map(({ name, label, brand }) => (
         <button
           key={name}
           type="button"
-          aria-pressed={preset === name}
+          aria-pressed={current.name === name}
           onClick={(event) => setPreset(name, event)}
-          className="flex h-9 items-center gap-2 rounded-full px-3 text-content-oncanvas-muted text-sm transition-colors hover:text-content-oncanvas aria-pressed:bg-content-oncanvas/15 aria-pressed:text-content-oncanvas"
+          className="flex h-9 items-center gap-2 rounded-full px-3 text-content-oncanvas-muted text-sm transition-colors hover:text-content-oncanvas aria-pressed:bg-content-oncanvas/15 aria-pressed:text-content-oncanvas lg:max-xl:gap-1.5 lg:max-xl:px-2"
         >
-          <span aria-hidden className="size-2.5 rounded-full" style={{ background: color }} />
+          <span aria-hidden className="size-2.5 rounded-full" style={{ background: brand[400] }} />
           {label}
         </button>
       ))}

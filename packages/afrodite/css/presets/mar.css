@@ -1,8 +1,8 @@
-/* Afrodite, preset Social App. Generated from src/tokens/presets/social-app.ts: do not edit. */
+/* Afrodite, preset Mar. Generated from src/tokens/presets/mar.ts: do not edit. */
 
-/* The page, or any element with [data-preset='social-app']: two presets can live on one page. */
+/* The page, or any element with [data-preset='mar']: two presets can live on one page. */
 :where(:root),
-[data-preset='social-app'] {
+[data-preset='mar'] {
   --brand-50: oklch(0.984 0.014 180.72);
   --brand-100: oklch(0.953 0.05 180.8);
   --brand-200: oklch(0.91 0.093 180.43);
@@ -78,8 +78,8 @@
 }
 
 .dark:where(:root),
-.dark[data-preset='social-app'],
-.dark [data-preset='social-app']:not(.light) {
+.dark[data-preset='mar'],
+.dark [data-preset='mar']:not(.light) {
   color-scheme: dark;
   --surface: oklch(0.205 0.008 200);
   --surface-raised: oklch(0.265 0.008 200);

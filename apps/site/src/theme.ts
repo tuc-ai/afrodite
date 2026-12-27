@@ -1,13 +1,14 @@
 'use client'
 
+import { mar, presets } from 'afrodite/tokens'
 import { useSyncExternalStore } from 'react'
 
-export type PresetName = 'social-app' | 'trashout'
+type PresetName = (typeof presets)[number]['name']
 type Origin = { clientX: number; clientY: number }
 
 /** Runs before the first paint: the page is static, so the choice of the visitor only exists in the browser. */
 export const themeScript = `(()=>{const h=document.documentElement,s=k=>{try{return localStorage.getItem(k)}catch{}};
-const p=s('preset');if(p==='trashout')h.dataset.preset=p;
+const p=s('preset');if(${JSON.stringify(presets.map(({ name }) => name))}.includes(p))h.dataset.preset=p;
 const t=s('theme');h.classList.toggle('dark',t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)})()`
 
 const subscribe = (listener: () => void) => {
@@ -16,12 +17,15 @@ const subscribe = (listener: () => void) => {
   return () => observer.disconnect()
 }
 
-export const usePreset = () =>
-  useSyncExternalStore(
+/** The preset the page is wearing. A first visit gets the sea, where the goddess was born. */
+export const usePreset = () => {
+  const name = useSyncExternalStore(
     subscribe,
-    () => document.documentElement.dataset.preset as PresetName,
-    () => 'social-app' as const,
+    () => document.documentElement.dataset.preset,
+    () => mar.name,
   )
+  return presets.find((preset) => preset.name === name) ?? mar
+}
 
 export const useDark = () =>
   useSyncExternalStore(

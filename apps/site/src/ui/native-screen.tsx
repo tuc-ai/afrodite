@@ -1,19 +1,7 @@
 'use client'
 
 import { calendarDays } from 'afrodite/icons/calendar-days'
-import {
-  AfroditeProvider,
-  Avatar,
-  Button,
-  Card,
-  Chip,
-  Icon,
-  Switch,
-  socialApp,
-  Text,
-  TextField,
-  trashout,
-} from 'afrodite/native'
+import { AfroditeProvider, Avatar, Button, Card, Chip, Icon, Switch, Text, TextField } from 'afrodite/native'
 import { useState } from 'react'
 import { View } from 'react-native'
 import { useDark, usePreset } from '@/theme'
@@ -51,9 +39,8 @@ const Screen = () => {
 }
 
 export default function Demo() {
-  const preset = usePreset() === 'trashout' ? trashout : socialApp
   return (
-    <AfroditeProvider preset={preset} mode={useDark() ? 'dark' : 'light'}>
+    <AfroditeProvider preset={usePreset()} mode={useDark() ? 'dark' : 'light'}>
       <Screen />
     </AfroditeProvider>
   )

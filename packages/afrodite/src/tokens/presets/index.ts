@@ -1,7 +1,8 @@
-import { socialApp } from './social-app.ts'
-import { trashout } from './trashout.ts'
+import { ceu } from './ceu.ts'
+import { hera } from './hera.ts'
+import { mar } from './mar.ts'
 
-export { socialApp, trashout }
+export { ceu, hera, mar }
 
-/** Every product. A new one enters here and its CSS file is born in the next build. */
-export const presets = [socialApp, trashout] as const
+/** Every theme. A new one enters here and its CSS file is born in the next build. */
+export const presets = [ceu, mar, hera] as const

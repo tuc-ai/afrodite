@@ -257,7 +257,7 @@ export default function BrandPage() {
 
       <Section
         title="As cores da casa"
-        intro="Valem para a marca Afrodite e para este site. O Social App e o Trashout usam as próprias cores, que estão no preset de cada um."
+        intro="Valem para a marca Afrodite e para este site. Cada produto usa as cores do preset que escolheu."
       >
         <ul className="grid overflow-hidden rounded-2xl border border-border md:grid-cols-[2fr_1.4fr_1fr]">
           {colors.map(([name, hex, role, ink]) => (

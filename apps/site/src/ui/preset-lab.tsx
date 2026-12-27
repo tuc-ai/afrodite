@@ -1,7 +1,7 @@
 'use client'
 
 import { Chip } from 'afrodite'
-import { auditPreset, type Preset, type Ramp, semantic, socialApp, steps, toHex } from 'afrodite/tokens'
+import { auditPreset, mar, type Preset, type Ramp, semantic, steps, toHex } from 'afrodite/tokens'
 import { type CSSProperties, useState } from 'react'
 import { useDark } from '@/theme'
 import { ProductScreen } from './product-screen'
@@ -9,28 +9,25 @@ import { ProductScreen } from './product-screen'
 const turn = (color: string, hue: number) =>
   color.replace(/^(oklch\(\S+ \S+) [\d.]+/, `$1 ${hue}`) as Preset['canvas']
 
-/** The scale of Social App with another hue: lightness, which is what makes the contrast, stays where it was. */
+/** The scale of Mar with another hue: lightness, which is what makes the contrast, stays where it was. */
 const presetOf = (hue: number): Preset => ({
-  ...socialApp,
-  name: 'novo-produto',
-  label: 'Novo produto',
-  brand: Object.fromEntries(steps.map((step) => [step, turn(socialApp.brand[step], hue)])) as Ramp,
+  ...mar,
+  name: 'novo-tema',
+  label: 'Novo tema',
+  brand: Object.fromEntries(steps.map((step) => [step, turn(mar.brand[step], hue)])) as Ramp,
   hue,
-  canvas: turn(socialApp.canvas, hue),
-  accentSubtleDark: turn(socialApp.accentSubtleDark, hue),
+  canvas: turn(mar.canvas, hue),
+  accentSubtleDark: turn(mar.accentSubtleDark, hue),
   chart: {
     light: [
-      turn(socialApp.chart.light[0], hue),
-      ...socialApp.chart.light.slice(1),
+      turn(mar.chart.light[0], hue),
+      ...mar.chart.light.slice(1),
     ] as unknown as Preset['chart']['light'],
-    dark: [
-      turn(socialApp.chart.dark[0], hue),
-      ...socialApp.chart.dark.slice(1),
-    ] as unknown as Preset['chart']['dark'],
+    dark: [turn(mar.chart.dark[0], hue), ...mar.chart.dark.slice(1)] as unknown as Preset['chart']['dark'],
   },
 })
 
-/** Turn one number and the whole product changes clothes, with the contrast measured on every step. */
+/** Turn one number and the whole screen changes clothes, with the contrast measured on every step. */
 export const PresetLab = () => {
   const [hue, setHue] = useState(320)
   const dark = useDark()

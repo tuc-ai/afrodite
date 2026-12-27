@@ -1,8 +1,8 @@
-/* Afrodite, preset Trashout. Generated from src/tokens/presets/trashout.ts: do not edit. */
+/* Afrodite, preset Hera. Generated from src/tokens/presets/hera.ts: do not edit. */
 
-/* The page, or any element with [data-preset='trashout']: two presets can live on one page. */
+/* The page, or any element with [data-preset='hera']: two presets can live on one page. */
 :where(:root),
-[data-preset='trashout'] {
+[data-preset='hera'] {
   --brand-50: oklch(0.977 0.017 153.57);
   --brand-100: oklch(0.942 0.045 153.34);
   --brand-200: oklch(0.882 0.092 151.54);
@@ -78,8 +78,8 @@
 }
 
 .dark:where(:root),
-.dark[data-preset='trashout'],
-.dark [data-preset='trashout']:not(.light) {
+.dark[data-preset='hera'],
+.dark [data-preset='hera']:not(.light) {
   color-scheme: dark;
   --surface: oklch(0.205 0.008 165);
   --surface-raised: oklch(0.265 0.008 165);
