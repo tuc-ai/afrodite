@@ -1,5 +1,5 @@
 export type { IconData } from '../icons/types.ts'
-export { presets, socialApp, trashout } from '../tokens/presets/index.ts'
+export { ceu, hera, mar, presets } from '../tokens/presets/index.ts'
 export { Avatar, type AvatarRootProps } from './avatar.tsx'
 export { Button, type ButtonRootProps } from './button.tsx'
 export { Card, type CardRootProps } from './card.tsx'

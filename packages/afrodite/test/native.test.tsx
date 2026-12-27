@@ -7,23 +7,23 @@ import {
   Button,
   Chip,
   createTheme,
+  hera,
   Icon,
+  mar,
   TextField,
-  trashout,
 } from '../src/native/index.ts'
-import { socialApp } from '../src/tokens/index.ts'
 
 describe('native', () => {
   it('carries the colors of the preset in hex', () => {
-    expect(createTheme(socialApp, 'light').colors.accent).toBe('#0F766E')
-    expect(createTheme(trashout, 'dark').colors.accent).toBe('#46C65A')
-    expect(createTheme(trashout, 'dark').space).toBe(createTheme(socialApp, 'light').space)
+    expect(createTheme(mar, 'light').colors.accent).toBe('#0F766E')
+    expect(createTheme(hera, 'dark').colors.accent).toBe('#46C65A')
+    expect(createTheme(hera, 'dark').space).toBe(createTheme(mar, 'light').space)
   })
 
   it('draws the core with roles and names', () => {
     const onPress = vi.fn()
     render(
-      <AfroditeProvider preset={socialApp} mode="light">
+      <AfroditeProvider preset={mar} mode="light">
         <Avatar.Root name="Ana Souza" />
         <Chip.Root variant="success">Ativo</Chip.Root>
         <TextField.Field label="E-mail" error="Falta o @" />

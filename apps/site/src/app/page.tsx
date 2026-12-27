@@ -82,8 +82,8 @@ export default function Home() {
           <h3 className="title-lg">E tinha um cinto que encantava</h3>
           <p className="lead mt-5 text-content-muted">
             Na Ilíada, quem vestia o cinto de Afrodite ficava irresistível. Um dia ela o emprestou a Hera, que
-            continuou sendo Hera, só que com outro encanto. O preset é esse cinto. Arraste para passar de um
-            produto ao outro.
+            continuou sendo Hera, só que com outro encanto. O preset é esse cinto, e serve em qualquer
+            produto. Arraste para passar de um tema ao outro.
           </p>
         </div>
         <Girdle />

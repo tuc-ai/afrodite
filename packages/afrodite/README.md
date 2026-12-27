@@ -5,7 +5,7 @@ O design system do Social App e do Trashout, para React (web) e React Native.
 ```css
 @import "tailwindcss";
 @import "afrodite/css";
-@import "afrodite/presets/social-app";
+@import "afrodite/presets/ceu"; /* ou mar, ou hera */
 ```
 
 ```tsx

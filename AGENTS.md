@@ -3,6 +3,7 @@
 Design system for two products, web and React Native. `README.md` has the layout, the commands and how to add a preset or publish a version.
 
 - The structure is the same in every product. Only what the `Preset` type lists (`packages/afrodite/src/tokens/preset.ts`) may differ. A component never checks which product it runs in.
+- A preset is a theme with a name of its own (`ceu`, `mar`, `hera`), never the name of a product: any product may wear any of them.
 - Components use semantic tokens (`bg-surface`, `text-accent`), never a hex value or a `brand-*` step.
 - No component library: the web side is React plus the platform (`<dialog>`, `popover`). Do not add Radix, shadcn or similar.
 - A web component is a folder in `src/components`: one atom per part, a namespace in `index.tsx` (`Card.Root`, `Card.Title`) and the `data-tag` names in `props.ts`. The native twin keeps the same part names.

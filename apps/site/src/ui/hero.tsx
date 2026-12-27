@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from 'afrodite'
-import { presets, steps, toHex } from 'afrodite/tokens'
+import { steps, toHex } from 'afrodite/tokens'
 import Link from 'next/link'
 import { type CSSProperties, useState } from 'react'
 import { bust, fullHead, fullShell, HEAD } from '@/brand/shell'
@@ -25,9 +25,8 @@ const foam = [
 ] as const
 
 const HeroShell = () => {
-  const name = usePreset()
+  const preset = usePreset()
   const [lifted, setLifted] = useState<number | null>(null)
-  const preset = presets.find((item) => item.name === name) ?? presets[0]
   const step = lifted === null ? undefined : steps[lifted]
   return (
     <div className="relative mx-auto w-full max-w-[44rem]">
@@ -109,7 +108,7 @@ export const Hero = () => (
         </h1>
         <p className="lead mt-7 max-w-[34rem] text-content-oncanvas/85">
           Afrodite é o design system do Social App e do Trashout. Componentes, medidas e regras são os mesmos
-          na web e no app. Cada produto entra só com o próprio tema.
+          na web e no app. Cada produto só escolhe o tema que vai vestir.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Button.Root asChild size="lg" className="bg-nacre text-[#2b0f0d] hover:bg-white">

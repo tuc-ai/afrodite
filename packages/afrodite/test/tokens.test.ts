@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { compile } from 'tailwindcss'
 import { describe, expect, it } from 'vitest'
 import { files } from '../scripts/build-css.ts'
-import { auditPreset, contrast, presets, radius, semantic, space, toHex } from '../src/tokens/index.ts'
+import { auditPreset, ceu, contrast, presets, radius, semantic, space, toHex } from '../src/tokens/index.ts'
 
 const root = join(import.meta.dirname, '..')
 const read = (path: string) => readFileSync(join(root, path), 'utf8')
@@ -34,6 +34,13 @@ describe.each(presets)('preset $name', (preset) => {
       for (const color of Object.values(semantic(preset, mode)))
         expect(toHex(color)).toMatch(/^#[0-9A-F]{6,8}$/)
     }
+  })
+})
+
+describe('ceu', () => {
+  it('keeps the exact colors of the icon and of the page it was drawn from', () => {
+    const { 400: light, 600: middle, 700: action, 950: ink } = ceu.brand
+    expect([light, middle, action, ink].map(toHex)).toEqual(['#24C7FF', '#1E71FF', '#1D4FF0', '#0A1455'])
   })
 })
 

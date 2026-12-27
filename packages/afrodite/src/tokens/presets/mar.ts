@@ -1,8 +1,8 @@
 import { definePreset } from '../preset.ts'
 
-export const socialApp = definePreset({
-  name: 'social-app',
-  label: 'Social App',
+export const mar = definePreset({
+  name: 'mar',
+  label: 'Mar',
   brand: {
     50: 'oklch(0.984 0.014 180.72)',
     100: 'oklch(0.953 0.05 180.8)',

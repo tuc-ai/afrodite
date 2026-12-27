@@ -54,7 +54,7 @@ export default function FoundationsPage() {
 
       <Section
         title="Cor com função"
-        intro="Na tela a gente não escolhe o tom, escolhe a função. Assim o tema escuro e o outro produto funcionam sem mexer em nada."
+        intro="Na tela a gente não escolhe o tom, escolhe a função. Assim o tema escuro e os outros presets funcionam sem mexer em nada."
       >
         <SemanticColors />
         <div className="mt-12 grid items-start gap-6 lg:grid-cols-2">

@@ -6,12 +6,16 @@ export type Ramp = Record<Step, Color>
 type Series = readonly [Color, Color, Color, Color, Color, Color]
 
 /**
- * Everything a product may change. If something is not here (spacing, corners, type scale, motion, the names of the
- * tokens, the parts of a component), it is the same in every product, on purpose.
+ * Everything a theme may change. If something is not here (spacing, corners, type scale, motion, the names of the
+ * tokens, the parts of a component), it is the same in every theme, on purpose.
  */
 export type Preset = {
-  /** Kebab case: it is the value of `data-preset` and the name of the CSS file. */
+  /**
+   * The name of a theme, never of a product: any product may wear any of them. Kebab case and no accents, because it is
+   * the value of `data-preset` and the name of the CSS file.
+   */
   name: string
+  /** The same name as people read it. */
   label: string
   /** The scale follows lightness: 700 carries the action in the light theme, 400 in the dark one. */
   brand: Ramp

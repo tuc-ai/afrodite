@@ -1,8 +1,8 @@
 import { definePreset } from '../preset.ts'
 
-export const trashout = definePreset({
-  name: 'trashout',
-  label: 'Trashout',
+export const hera = definePreset({
+  name: 'hera',
+  label: 'Hera',
   brand: {
     50: 'oklch(0.977 0.017 153.57)',
     100: 'oklch(0.942 0.045 153.34)',

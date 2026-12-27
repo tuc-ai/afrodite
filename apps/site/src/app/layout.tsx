@@ -1,5 +1,6 @@
+import { mar } from 'afrodite/tokens'
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Federo, Gabarito, Inter, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Federo, Figtree, Gabarito, Inter, JetBrains_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { themeScript } from '@/theme'
 import { SiteFooter } from '@/ui/site-footer'
@@ -10,7 +11,8 @@ import './globals.css'
 const federo = Federo({ weight: '400', subsets: ['latin'], variable: '--next-federo' })
 const inter = Inter({ subsets: ['latin'], variable: '--next-inter' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--next-mono', preload: false })
-// The display fonts of the products: they only appear in the demos.
+// The display fonts of the presets: they only appear in the demos.
+const figtree = Figtree({ subsets: ['latin'], variable: '--next-figtree', preload: false })
 const archivo = Archivo({ subsets: ['latin'], variable: '--next-archivo', preload: false })
 const gabarito = Gabarito({ subsets: ['latin'], variable: '--next-gabarito', preload: false })
 
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://afrodite.socialapp.site'),
   title: { default: 'Afrodite, o design system', template: '%s | Afrodite' },
   description:
-    'O design system do Social App e do Trashout. Uma estrutura só, para web e app, e um preset de tema para cada produto.',
+    'O design system do Social App e do Trashout. Uma estrutura só, para web e app, e três temas que servem em qualquer produto: Céu, Mar e Hera.',
   icons: '/arquivos/favicon.svg',
   openGraph: { siteName: 'Afrodite', locale: 'pt_BR', type: 'website', images: ['/og.png'] },
   twitter: { card: 'summary_large_image' },
@@ -30,8 +32,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pt-BR"
-      data-preset="social-app"
-      className={[federo, inter, mono, archivo, gabarito].map((font) => font.variable).join(' ')}
+      data-preset={mar.name}
+      className={[federo, inter, mono, figtree, archivo, gabarito].map((font) => font.variable).join(' ')}
       suppressHydrationWarning
     >
       <head>
