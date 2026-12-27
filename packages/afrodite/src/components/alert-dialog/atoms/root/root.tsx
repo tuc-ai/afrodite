@@ -8,6 +8,7 @@ export type AlertDialogRootProps = {
   onOpenChange: (open: boolean) => void
   /** Ação em voo: o diálogo não fecha (Escape, clique fora, fechar) até ela terminar. */
   pending?: boolean
+  onClosed?: () => void
   children: ReactNode
 }
 
@@ -16,8 +17,13 @@ export const AlertDialogRoot: FC<AlertDialogRootProps> = ({
   open,
   onOpenChange,
   pending = false,
+  onClosed,
 }) => (
-  <Dialog.Root open={open} onOpenChange={(nextOpen) => !pending && onOpenChange(nextOpen)}>
+  <Dialog.Root
+    open={open}
+    onOpenChange={(nextOpen) => !pending && onOpenChange(nextOpen)}
+    onClosed={onClosed}
+  >
     {children}
   </Dialog.Root>
 )

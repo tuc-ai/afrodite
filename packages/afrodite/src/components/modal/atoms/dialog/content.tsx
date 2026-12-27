@@ -1,7 +1,7 @@
 'use client'
 
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ComponentPropsWithoutRef, FC } from 'react'
+import type { ComponentProps, FC } from 'react'
 import { cn } from '../../../../cn.ts'
 import * as Dialog from '../../../../dialog.tsx'
 import { tags } from '../../props.ts'
@@ -31,8 +31,7 @@ const variants = cva(
   },
 )
 
-export type ModalDialogContentProps = ComponentPropsWithoutRef<typeof Dialog.Content> &
-  VariantProps<typeof variants>
+export type ModalDialogContentProps = ComponentProps<typeof Dialog.Content> & VariantProps<typeof variants>
 
 /**
  * A casca NÃO rola — só o `Body` rola. Se a casca rolasse, `Header` e `Footer`

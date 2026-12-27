@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ComponentProps, FC } from 'react'
+import type { ComponentProps, ElementType, FC } from 'react'
 import { cn } from '../../../../cn.ts'
 import { tags } from '../../props.ts'
 
@@ -21,6 +21,8 @@ export type KpiCardLinkProps = Omit<ComponentProps<'a'>, 'children' | 'aria-labe
     label: string
     /** O recorte que o link aplica já está ativo: `aria-current`. */
     active?: boolean
+    /** The link of the router (Next, React Router), so that `href` does not reload the page. Default: `a`. */
+    linkAs?: ElementType
   }
 
 export const KpiCardLink: FC<KpiCardLinkProps> = ({
@@ -29,9 +31,10 @@ export const KpiCardLink: FC<KpiCardLinkProps> = ({
   label,
   active = false,
   href,
+  linkAs: Anchor = 'a',
   ...rest
 }) => (
-  <a
+  <Anchor
     {...rest}
     href={href}
     aria-label={label}

@@ -1,7 +1,7 @@
 'use client'
 
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ComponentPropsWithoutRef, FC } from 'react'
+import type { ComponentProps, FC } from 'react'
 import { cn } from '../../../../cn.ts'
 import * as Dialog from '../../../../dialog.tsx'
 import { tags } from '../../props.ts'
@@ -16,7 +16,7 @@ const variants = cva('', {
   defaultVariants: { variant: 'standard' },
 })
 
-export type ModalDialogDescriptionProps = ComponentPropsWithoutRef<typeof Dialog.Description> &
+export type ModalDialogDescriptionProps = ComponentProps<typeof Dialog.Description> &
   VariantProps<typeof variants>
 
 export const ModalDialogDescription: FC<ModalDialogDescriptionProps> = ({ className, variant, ...rest }) => (

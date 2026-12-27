@@ -12,7 +12,7 @@ dialog.showModal = function () {
   openers.set(this, document.activeElement)
   this.open = true
   this.tabIndex = -1
-  const first = this.querySelector<HTMLElement>('button, input, select, textarea, a[href], [tabindex="0"]')
+  const first = this.querySelector<HTMLElement>('[autofocus]')
   ;(first ?? this).focus()
 }
 dialog.close = function () {
@@ -42,5 +42,5 @@ globalThis.matchMedia ??= ((query: string) => ({
 
 // jsdom hides every `[popover]` and never matches `:popover-open`: here an open layer is one that is in the document.
 const style = document.createElement('style')
-style.textContent = '[popover] { display: block !important; }'
+style.textContent = 'dialog, [popover] { display: block !important; }'
 document.head.append(style)

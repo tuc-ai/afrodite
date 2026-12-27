@@ -31,6 +31,8 @@ export type AlertDialogDialogProps = {
   icon?: ReactNode
   detail?: ReactNode
   error?: ReactNode
+  /** The dialog left. Move the focus here when what opened it is gone. */
+  onClosed?: () => void
 }
 
 const DialogError: FC<{ pending: boolean; children: ReactNode }> = ({ pending, children }) => {
@@ -61,8 +63,9 @@ export const AlertDialogDialog: FC<AlertDialogDialogProps> = ({
   icon,
   detail,
   error,
+  onClosed,
 }) => (
-  <AlertDialogRoot open={open} onOpenChange={onOpenChange} pending={pending}>
+  <AlertDialogRoot open={open} onOpenChange={onOpenChange} onClosed={onClosed} pending={pending}>
     <AlertDialogPortal>
       <AlertDialogOverlay />
       <AlertDialogContent>

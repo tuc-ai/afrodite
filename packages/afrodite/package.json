@@ -1,6 +1,6 @@
 {
   "name": "afrodite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design system do Social App e do Trashout: uma estrutura para web e app, um preset por produto.",
   "homepage": "https://afrodite.socialapp.site",
   "repository": {
@@ -22,6 +22,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "default": "./dist/dialog.js"
+    },
+    "./top-layer": {
+      "types": "./dist/top-layer.d.ts",
+      "default": "./dist/top-layer.js"
     },
     "./icons": {
       "types": "./dist/components/icon/index.d.ts",

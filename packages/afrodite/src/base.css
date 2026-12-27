@@ -284,6 +284,13 @@
 
 /* ── Base ───────────────────────────────────────────────────────────────────── */
 @layer base {
+  /* The veil over a photo inside a card. It darkens the photo, not the theme, so it is the same in light and dark. */
+  :root {
+    --overlay-vignette:
+      radial-gradient(circle at center, transparent 0%, oklch(0 0 0 / 0.14) 52%, oklch(0 0 0 / 0.45) 100%),
+      linear-gradient(to bottom, oklch(0 0 0 / 0.45), oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.55));
+  }
+
   * {
     border-color: var(--border);
   }
@@ -293,9 +300,12 @@
     scrollbar-color: color-mix(in oklch, var(--content-subtle) 60%, transparent) transparent;
   }
 
-  /* An open modal holds the page still. */
+  /* An open modal holds the page still. The place of the scrollbar is kept only where there was one: an app that
+     scrolls inside its own frame would lose that width instead. */
   html:has(dialog[data-afrodite-modal][open]) {
     overflow: hidden;
+  }
+  html[data-scrollbar]:has(dialog[data-afrodite-modal][open]) {
     scrollbar-gutter: stable;
   }
 
@@ -305,6 +315,21 @@
     font-family: var(--font-sans);
     font-size: var(--text-sm);
     line-height: 1.5;
+  }
+
+  /* A layer is written next to its trigger and would inherit its text: uppercase in a table head, one line in a chip.
+     It starts from the body again. */
+  :where([popover], dialog[data-afrodite-modal]) {
+    font-weight: 400;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: auto;
+    cursor: auto;
+    user-select: text;
   }
 
   /* A preset inside the page brings its own ink. */
