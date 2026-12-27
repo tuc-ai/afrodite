@@ -1,4 +1,7 @@
-# Checks the package and the site, and publishes the site at https://afrodite.socialapp.site, on GitHub Pages.
+# Checks the package and the site. On main it also publishes both:
+# - a new `version` in packages/afrodite/package.json becomes a tag and a GitHub release, with the package attached
+#   (afrodite-0.2.0.tgz). The products install that file by its address;
+# - the site goes to https://afrodite.socialapp.site, on GitHub Pages.
 # Pull requests only check.
 # The domain is set in Settings > Pages; its DNS record lives in tuc-ai/infra.
 
@@ -48,14 +51,50 @@ jobs:
 
       - run: pnpm test
 
+      - run: pnpm --filter afrodite pack --pack-destination "$RUNNER_TEMP"
+
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: package
+          path: ${{ runner.temp }}/afrodite-*.tgz
+          if-no-files-found: error
+
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: apps/site/out
 
-  publish:
+  release:
     if: github.ref == 'refs/heads/main'
     needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+
+      - name: Create the tag and the release, unless this version already has them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file=$(ls afrodite-*.tgz)
+          version=${file#afrodite-}
+          tag=v${version%.tgz}
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already released."
+          else
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --generate-notes
+          fi
+
+  # After the release: the site shows the address of the package.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [check, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
