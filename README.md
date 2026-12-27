@@ -83,11 +83,4 @@ apps/site            o site
 
 ### Publicar uma versão
 
-Mude `version` em `packages/afrodite/package.json` e, com isso na `main`, crie a tag:
-
-```bash
-git tag v0.2.0
-git push origin v0.2.0
-```
-
-O workflow [Release](.github/workflows/release.yml) testa, empacota e anexa o arquivo à versão no GitHub. O site é publicado a cada push na `main`.
+Mude `version` em `packages/afrodite/package.json` e o endereço em [Instalar](#instalar). Quando isso chega na `main`, o workflow [Check and publish](.github/workflows/site.yml) cria a tag e a versão no GitHub, com o pacote anexado, e depois publica o site. Não crie a tag na mão.
