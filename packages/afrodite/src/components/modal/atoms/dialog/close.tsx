@@ -1,7 +1,7 @@
 'use client'
 
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ComponentPropsWithoutRef, FC } from 'react'
+import type { ComponentProps, FC } from 'react'
 import { cn } from '../../../../cn.ts'
 import * as Dialog from '../../../../dialog.tsx'
 import { X } from '../../../icon/index.tsx'
@@ -21,7 +21,7 @@ const variants = cva('', {
   defaultVariants: { variant: 'standard' },
 })
 
-export type ModalDialogCloseProps = ComponentPropsWithoutRef<typeof Dialog.Close> &
+export type ModalDialogCloseProps = ComponentProps<typeof Dialog.Close> &
   VariantProps<typeof variants> & {
     iconClassName?: string
   }

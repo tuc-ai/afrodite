@@ -1,6 +1,7 @@
 'use client'
 
 import { type RefObject, useEffect } from 'react'
+import { isCovered } from '../../../top-layer.tsx'
 import { FOCUSABLE_SELECTOR } from '../drawer.focus.ts'
 
 /**
@@ -34,12 +35,16 @@ export const useDrawerFocus = (
     if (!open) return
 
     const onKeyDown = (e: KeyboardEvent) => {
+      // A dialog over the drawer owns the keyboard: Escape closes it and the drawer stays.
+      if (isCovered(panelRef.current)) return
       if (e.key === 'Escape') {
         // An open dropdown inside the drawer (`Select`, `MultiSelect`) claims
         // Escape (`preventDefault`): the dropdown closes and the form stays.
         // `stopPropagation` would not be enough — in the app React listens on
         // `document` itself, the same node as this listener.
         if (e.defaultPrevented) return
+        // The other way round: a dialog under the drawer must not close with it.
+        e.preventDefault()
         onClose()
         return
       }

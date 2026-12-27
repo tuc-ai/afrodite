@@ -9,7 +9,8 @@ const byTag = (container: HTMLElement, tag: string) =>
 
 describe('Toast atoms', () => {
   it('keeps the viewport 30rem wide, capped by the window', () => {
-    const viewport = byTag(render(<Toast.Viewport />).container, tags.viewport)
+    render(<Toast.Viewport />)
+    const viewport = byTag(document.body, tags.viewport)
 
     expect(viewport).toHaveClass('w-120', 'max-w-[calc(100vw-2rem)]', 'flex', 'flex-col')
   })

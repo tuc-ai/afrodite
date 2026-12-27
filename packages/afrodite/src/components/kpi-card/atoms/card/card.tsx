@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react'
+import type { ElementType, FC, ReactNode } from 'react'
 import { KpiCardDescription } from '../description/description.tsx'
 import { KpiCardDetails } from '../details/details.tsx'
 import { KpiCardFrame } from '../frame/frame.tsx'
@@ -24,6 +24,8 @@ export type KpiCardCardProps = {
   href?: string
   /** Nome acessível do link — diz o que o clique faz, não repete o rótulo. Obrigatório com `href`. */
   hrefLabel?: string
+  /** The link of the router (Next, React Router), so that `href` does not reload the page. Default: `a`. */
+  linkAs?: ElementType
   /** O recorte que o card aplica já está ativo: borda de destaque. */
   active?: boolean
   /** Linha sob o número (ex.: `<KpiCard.Delta>`); continua visível quando a explicação entra. */
@@ -51,6 +53,7 @@ export const KpiCardCard: FC<KpiCardCardProps> = ({
   descriptionLabel,
   href,
   hrefLabel,
+  linkAs,
   active = false,
   delta,
   className,
@@ -59,7 +62,7 @@ export const KpiCardCard: FC<KpiCardCardProps> = ({
 
   return (
     <KpiCardRoot interactive={Boolean(href)} active={active} className={className}>
-      {href ? <KpiCardLink href={href} label={hrefLabel ?? label} active={active} /> : null}
+      {href ? <KpiCardLink href={href} linkAs={linkAs} label={hrefLabel ?? label} active={active} /> : null}
 
       <KpiCardFrame className={delta ? 'min-h-24' : undefined}>
         {description ? (

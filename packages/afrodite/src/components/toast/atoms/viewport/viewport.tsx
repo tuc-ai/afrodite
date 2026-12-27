@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { FC, HTMLAttributes } from 'react'
 import { cn } from '../../../../cn.ts'
+import { TopLayer } from '../../../../top-layer.tsx'
 import { tags } from '../../props.ts'
 
 const viewportVariants = cva('pointer-events-none fixed z-80 flex w-120 max-w-[calc(100vw-2rem)] flex-col', {
@@ -33,13 +34,15 @@ export const ToastViewport: FC<ToastViewportProps> = ({
   label,
   ...rest
 }) => (
-  <ol
-    {...rest}
-    aria-label={label}
-    data-tag={tags.viewport}
-    data-placement={placement ?? 'top-right'}
-    className={cn(viewportVariants({ placement, gap }), className)}
-  >
-    {children}
-  </ol>
+  <TopLayer>
+    <ol
+      {...rest}
+      aria-label={label}
+      data-tag={tags.viewport}
+      data-placement={placement ?? 'top-right'}
+      className={cn(viewportVariants({ placement, gap }), className)}
+    >
+      {children}
+    </ol>
+  </TopLayer>
 )

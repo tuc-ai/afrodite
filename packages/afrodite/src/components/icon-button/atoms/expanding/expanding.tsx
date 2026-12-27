@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react'
+import type { ElementType, FC, ReactNode } from 'react'
 import { cn } from '../../../../cn.ts'
 import { Button, type ButtonProps } from '../../../button/index.tsx'
 
@@ -7,6 +7,8 @@ export type IconButtonExpandingProps = Omit<ButtonProps, 'children' | 'size' | '
   label: string
   icon: ReactNode
   href?: string
+  /** The link of the router (Next, React Router), so that `href` does not reload the page. Default: `a`. */
+  linkAs?: ElementType
   download?: boolean
   /**
    * Marcador de estado no canto do botão (contagem, ponto). Fica FORA do rótulo
@@ -67,6 +69,7 @@ export const IconButtonExpanding: FC<IconButtonExpandingProps> = ({
   label,
   icon,
   href,
+  linkAs: Anchor = 'a',
   download,
   badge,
   stretched = false,
@@ -128,9 +131,9 @@ export const IconButtonExpanding: FC<IconButtonExpandingProps> = ({
             {content}
           </a>
         ) : (
-          <a href={href} aria-label={label}>
+          <Anchor href={href} aria-label={label}>
             {content}
-          </a>
+          </Anchor>
         )}
       </Button.Root>
     )

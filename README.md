@@ -7,7 +7,7 @@ O site, com a marca, os componentes e os exemplos, está em **[afrodite.socialap
 ## Instalar
 
 ```bash
-pnpm add https://github.com/tuc-ai/afrodite/releases/download/v0.1.0/afrodite-0.1.0.tgz
+pnpm add https://github.com/tuc-ai/afrodite/releases/download/v0.2.0/afrodite-0.2.0.tgz
 ```
 
 Use o endereço completo. No npm existe outro pacote chamado `afrodite`, que não é nosso.
@@ -23,6 +23,14 @@ No site, com React 19 e Tailwind CSS 4:
 ```tsx
 import { Button } from 'afrodite'
 ```
+
+Em app grande com Next, importe um componente por vez (`afrodite/components/button/index`): assim a rota só carrega o que usa. E passe o link do roteador para a página não recarregar:
+
+```tsx
+const orders = <IconButton.Expanding linkAs={Link} href="/pedidos" label="Pedidos" icon={<Eye />} />
+```
+
+Aviso ou espera que precisa ficar acima de um diálogo aberto vai dentro de `<TopLayer>`. O `Toast` já faz isso.
 
 No app, com React Native:
 
