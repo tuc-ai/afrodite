@@ -18,9 +18,12 @@ const variants = cva('', {
         // Phone: the whole screen, with the content off the notch and the home bar.
         'pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]',
         // From `sm` it floats. The gap is on the left too, so no `max-w` can push it past the window.
-        'sm:inset-4 sm:rounded-2xl sm:border sm:border-border sm:p-0',
-        'sm:top-[max(--spacing(4),env(safe-area-inset-top))] sm:right-[max(--spacing(4),env(safe-area-inset-right))]',
-        'sm:bottom-[max(--spacing(4),env(safe-area-inset-bottom))]',
+        '[--drawer-gap:0px] sm:[--drawer-gap:--spacing(4)] lg:[--drawer-gap:--spacing(10)]',
+        // A short window (a small laptop) needs the height for the content.
+        'lg:[@media(max-height:45rem)]:[--drawer-gap:--spacing(6)]',
+        'sm:inset-(--drawer-gap) sm:rounded-2xl sm:border sm:border-border sm:p-0',
+        'sm:top-[max(var(--drawer-gap),env(safe-area-inset-top))] sm:right-[max(var(--drawer-gap),env(safe-area-inset-right))]',
+        'sm:bottom-[max(var(--drawer-gap),env(safe-area-inset-bottom))]',
         'sm:max-w-120 lg:max-w-180',
       ],
       custom: '',
@@ -36,7 +39,8 @@ const variants = cva('', {
       open: false,
       // Past the gap, and hidden once it is out, so neither the edge nor the shadow stays on the page. Only the way out
       // animates `visibility`: on the way in the panel must be visible at once to take the focus.
-      className: 'invisible translate-x-[calc(100%+--spacing(16))] transition-[translate,visibility]',
+      className:
+        'invisible translate-x-[calc(100%+var(--drawer-gap)+--spacing(12))] transition-[translate,visibility]',
     },
   ],
   defaultVariants: { variant: 'standard' },
