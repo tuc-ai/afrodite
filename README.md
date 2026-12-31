@@ -9,7 +9,7 @@ O site, com a marca, os componentes e os exemplos, está em **[afrodite.socialap
 ## Instalar
 
 ```bash
-pnpm add https://github.com/tuc-ai/afrodite/releases/download/v0.3.0/afrodite-0.3.0.tgz
+pnpm add https://github.com/tuc-ai/afrodite/releases/download/v0.4.0/afrodite-0.4.0.tgz
 ```
 
 Use o endereço completo. No npm existe outro pacote chamado `afrodite`, que não é nosso.

@@ -6,8 +6,7 @@ import { tags } from '../../props.ts'
 const variants = cva('', {
   variants: {
     variant: {
-      standard:
-        'shrink-0 border-border border-t bg-(--surface-overlay) px-5 py-4 sm:rounded-bl-2xl sm:px-8 sm:py-5',
+      standard: 'shrink-0 border-border border-t bg-(--surface-overlay) px-5 py-4 sm:px-8 sm:py-5',
       custom: '',
     },
   },
